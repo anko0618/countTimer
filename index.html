@@ -184,7 +184,32 @@ function tick(){
  const a=parts(target-now);$('activeOutput').textContent=fmt(a);
  if(target-now<=0)$('status').textContent='2027年が始まりました';
 }
-function setTarget(date,label){target=new Date(date);targetLabel=label;$('activeName').textContent=label;tick();showToast(label+' に切り替えました');}
+function saveActiveTimer(){
+ try{
+  localStorage.setItem('countTimer.activeTimer',JSON.stringify({
+   date:target.toISOString(),
+   label:targetLabel
+  }));
+ }catch(e){}
+}
+function restoreActiveTimer(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('countTimer.activeTimer')||'null');
+  if(saved && saved.date && !Number.isNaN(new Date(saved.date).getTime())){
+   target=new Date(saved.date);
+   targetLabel=typeof saved.label==='string' && saved.label ? saved.label : '保存したタイマー';
+  }
+ }catch(e){}
+ $('activeName').textContent=targetLabel;
+}
+function setTarget(date,label){
+ target=new Date(date);
+ targetLabel=label;
+ $('activeName').textContent=label;
+ saveActiveTimer();
+ tick();
+ showToast(label+' に切り替えました');
+}
 function setNextChristmas(){let n=new Date(),y=n.getFullYear();let d=new Date(`${y}-12-25T00:00:00+09:00`);if(d<=n)d=new Date(`${y+1}-12-25T00:00:00+09:00`);setTarget(d.toISOString(), '次のクリスマス');}
 function setCustom(){let v=$('eventDate').value,n=$('eventName').value.trim()||'カスタムイベント';if(!v){showToast('日時を選択してください');return;}setTarget(new Date(v).toISOString(),n);}
 function setQuick(){let v=$('quickDate').value;if(!v){showToast('日時を選択してください');return;}setTarget(new Date(v).toISOString(),'クイックタイマー');}
@@ -195,7 +220,9 @@ async function shareSite(){try{if(navigator.share)await navigator.share({title:d
 function swLoop(){if(!swRunning)return;let t=swElapsed+(performance.now()-swStartAt);let m=Math.floor(t/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10);$('stopwatch').textContent=`${pad(m)}:${pad(s)}.${pad(cs)}`;swFrame=requestAnimationFrame(swLoop);}
 function toggleStopwatch(){if(!swRunning){swRunning=true;swStartAt=performance.now();$('swStart').textContent='一時停止';swLoop();}else{swElapsed+=performance.now()-swStartAt;swRunning=false;cancelAnimationFrame(swFrame);$('swStart').textContent='再開';}}
 function resetStopwatch(){swRunning=false;swElapsed=0;cancelAnimationFrame(swFrame);$('stopwatch').textContent='00:00.00';$('swStart').textContent='開始';}
-setTarget(newYear,'2027年まで');tick();setInterval(tick,250);
+restoreActiveTimer();
+tick();
+setInterval(tick,250);
 </script>
 <!-- GISCUS COMMENT SYSTEM -->
 <script src="https://giscus.app/client.js"
