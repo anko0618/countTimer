@@ -24,6 +24,88 @@ footer{border-top:1px solid var(--line);padding:24px 0 35px;text-align:center;co
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202c4b;border:1px solid #6beaff66;padding:11px 17px;border-radius:10px;font-size:12px;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:700px){.hero{padding-top:48px}.countdown{gap:7px}.timebox{padding:19px 4px 14px;border-radius:11px}.unit{font-size:8px}.grid{grid-template-columns:1fr 1fr}.tool-panel{grid-template-columns:1fr}.brand{font-size:12px}.sub{font-size:11px}}
 @media(max-width:420px){.countdown{grid-template-columns:repeat(2,1fr);max-width:360px}.grid{grid-template-columns:1fr}}
+
+/* ===== 画面サイズに合わせた最適化 ===== */
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+button, input { font: inherit; }
+button { touch-action: manipulation; }
+.wrap { width: min(1120px, calc(100% - 36px)); }
+.countdown { width: 100%; }
+.timebox { min-width: 0; }
+.num { white-space: nowrap; }
+.grid > .card { min-width: 0; }
+.card p { overflow-wrap: anywhere; }
+.field input { min-width: 0; }
+.btn { min-height: 44px; }
+
+/* タブレット */
+@media (min-width: 701px) and (max-width: 1024px) {
+  .wrap { width: min(940px, calc(100% - 48px)); }
+  .hero { padding-top: 54px; }
+  .countdown { max-width: 760px; gap: 10px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* スマートフォン */
+@media (max-width: 700px) {
+  .wrap { width: min(100% - 28px, 520px); }
+  header { height: 62px; }
+  .brand { font-size: 15px; }
+  .live { font-size: 10px; }
+  .hero { padding: 42px 0 26px; }
+  .eyebrow { font-size: 11px; letter-spacing: .08em; line-height: 1.7; }
+  h1 { font-size: clamp(36px, 10vw, 58px); line-height: 1.18; letter-spacing: -.055em; margin: 13px 0 9px; }
+  .sub { font-size: 12px; line-height: 1.8; letter-spacing: .04em; }
+  .target { margin-top: 17px; font-size: 10px; padding: 9px 12px; }
+  .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 25px auto 14px; }
+  .timebox { padding: 17px 2px 13px; border-radius: 11px; }
+  .num { font-size: clamp(22px, 7.2vw, 37px); letter-spacing: -.075em; }
+  .unit { font-size: 10px; letter-spacing: .04em; margin-top: 9px; }
+  .micro { font-size: 9px; line-height: 1.7; letter-spacing: .02em; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 21px 0 43px; }
+  .actions .btn { width: 100%; padding: 11px 7px; font-size: 11px; }
+  .actions .btn.primary { grid-column: 1 / -1; }
+  .section-title { font-size: 15px; gap: 9px; line-height: 1.5; margin-bottom: 14px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card { padding: 14px 12px; border-radius: 12px; }
+  .card small { font-size: 9px; letter-spacing: .03em; }
+  .card h3 { font-size: 13px; line-height: 1.55; margin: 7px 0 5px; }
+  .card p { font-size: 10px; line-height: 1.65; margin-bottom: 11px; }
+  .card .value { font-size: clamp(17px, 5vw, 22px); letter-spacing: -.06em; }
+  .card .btn { width: 100%; padding: 10px 5px; font-size: 10px; }
+  .field { gap: 7px; }
+  .field input { width: 100%; flex: 1 1 100%; font-size: 12px; min-height: 43px; }
+  .tools { margin-top: 42px; }
+  .tool-panel { grid-template-columns: 1fr; gap: 10px; }
+  .tool-panel .card { min-height: auto; padding: 17px 14px; }
+  .tool-output { font-size: clamp(18px, 5.3vw, 25px); letter-spacing: -.06em; overflow-wrap: anywhere; }
+  .comments { margin: 43px 0 52px; }
+  .comment-intro { font-size: 11px; line-height: 1.9; }
+  .giscus { padding: 12px; font-size: 11px; overflow-wrap: anywhere; }
+  footer { padding: 20px 8px 28px; font-size: 9px; line-height: 1.8; letter-spacing: .04em; }
+}
+
+/* 小さめのスマートフォン */
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 22px); }
+  .countdown { gap: 5px; }
+  .timebox { padding: 15px 1px 12px; }
+  .num { font-size: clamp(20px, 6.9vw, 27px); }
+  .unit { font-size: 9px; }
+  .grid { gap: 7px; }
+  .card { padding: 12px 10px; }
+  .card h3 { font-size: 12px; }
+  .card p { font-size: 9px; }
+  .section-title { font-size: 14px; }
+}
+
+/* 動きを控えたい端末ではアニメーションを抑える */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
