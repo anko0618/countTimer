@@ -106,11 +106,27 @@ button { touch-action: manipulation; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+
+.music-player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px auto 0;padding:11px 14px;border:1px solid #6beaff35;border-radius:13px;background:linear-gradient(100deg,#111b35dd,#211638bb);box-shadow:0 8px 28px #0002}
+.music-label{font-size:10px;letter-spacing:.12em;color:var(--cyan);font-weight:700;white-space:nowrap}
+.music-player .btn{margin:0;min-height:38px;padding:8px 13px}
+.music-volume{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:10px}
+#bgmVolume{width:110px;min-width:80px;accent-color:var(--cyan);padding:0;background:transparent}
+@media(max-width:700px){.music-player{gap:8px;padding:10px}.music-label{width:100%}.music-volume{margin-left:0;flex:1}#bgmVolume{flex:1;width:auto}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><div class="brand">新<span>/</span>章</div><div class="live"><i class="dot"></i> 稼働中</div></header>
+
+<section class="music-player" aria-label="BGMプレイヤー">
+  <div class="music-label">♫ COUNTDOWN BGM</div>
+  <button class="btn primary" id="bgmToggle" type="button" onclick="toggleBgm()">▶ BGMを再生</button>
+  <div class="music-volume"><label for="bgmVolume">音量</label><input id="bgmVolume" type="range" min="0" max="100" value="35" oninput="changeBgmVolume(this.value)"><span id="bgmVolumeText">35%</span></div>
+  <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+</section>
+
 <main>
 <section class="hero">
 <div class="eyebrow">新しい時代が、近づいている</div>
@@ -220,6 +236,45 @@ async function shareSite(){try{if(navigator.share)await navigator.share({title:d
 function swLoop(){if(!swRunning)return;let t=swElapsed+(performance.now()-swStartAt);let m=Math.floor(t/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10);$('stopwatch').textContent=`${pad(m)}:${pad(s)}.${pad(cs)}`;swFrame=requestAnimationFrame(swLoop);}
 function toggleStopwatch(){if(!swRunning){swRunning=true;swStartAt=performance.now();$('swStart').textContent='一時停止';swLoop();}else{swElapsed+=performance.now()-swStartAt;swRunning=false;cancelAnimationFrame(swFrame);$('swStart').textContent='再開';}}
 function resetStopwatch(){swRunning=false;swElapsed=0;cancelAnimationFrame(swFrame);$('stopwatch').textContent='00:00.00';$('swStart').textContent='開始';}
+
+const bgm = $('bgm');
+function restoreBgmSettings(){
+ try{
+  const v = localStorage.getItem('countTimer.bgmVolume');
+  if(v !== null){
+   const volume = Math.max(0, Math.min(100, Number(v)));
+   $('bgmVolume').value = volume;
+   $('bgmVolumeText').textContent = volume + '%';
+   bgm.volume = volume / 100;
+  }else{
+   bgm.volume = 0.35;
+  }
+ }catch(e){ bgm.volume = 0.35; }
+}
+async function toggleBgm(){
+ if(bgm.paused){
+  try{
+   await bgm.play();
+   $('bgmToggle').textContent = 'Ⅱ 一時停止';
+   $('bgmToggle').classList.add('active');
+  }catch(e){
+   showToast('再生できませんでした。もう一度お試しください');
+  }
+ }else{
+  bgm.pause();
+  $('bgmToggle').textContent = '▶ BGMを再生';
+  $('bgmToggle').classList.remove('active');
+ }
+}
+function changeBgmVolume(value){
+ const v = Math.max(0, Math.min(100, Number(value)));
+ bgm.volume = v / 100;
+ $('bgmVolumeText').textContent = v + '%';
+ try{ localStorage.setItem('countTimer.bgmVolume', String(v)); }catch(e){}
+}
+bgm.addEventListener('ended',()=>{ $('bgmToggle').textContent='▶ BGMを再生'; $('bgmToggle').classList.remove('active'); });
+restoreBgmSettings();
+
 restoreActiveTimer();
 tick();
 setInterval(tick,250);
