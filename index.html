@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>2027 COUNTDOWN — THE NEXT CHAPTER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap');
+:root{--bg:#080b18;--panel:rgba(17,23,47,.72);--line:rgba(153,177,255,.18);--cyan:#62eaff;--pink:#ff65c8;--purple:#9b83ff;--muted:#98a4c5;--white:#f4f7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#26346c 0,transparent 42%),radial-gradient(ellipse at 90% 55%,#271448 0,transparent 35%),var(--bg);color:var(--white);font-family:'Noto Sans JP',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(120,160,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.13) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto;position:relative}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font:700 15px Orbitron,sans-serif;letter-spacing:.16em}.brand span{color:var(--cyan)}.live{font:600 10px Orbitron;letter-spacing:.15em;color:#8fffd4;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#62ffc3;box-shadow:0 0 12px #62ffc3}
+.hero{text-align:center;padding:66px 0 34px}.eyebrow{font:600 11px Orbitron;letter-spacing:.34em;color:var(--cyan)}h1{font:800 clamp(42px,8vw,86px)/1.05 Orbitron,sans-serif;letter-spacing:-.06em;margin:16px 0 12px;text-shadow:0 0 35px #647bff55}h1 .year{background:linear-gradient(100deg,var(--cyan),#a7a0ff 48%,var(--pink));background-clip:text;color:transparent}.sub{color:var(--muted);font-size:13px;letter-spacing:.12em}.target{display:inline-flex;gap:9px;align-items:center;margin-top:22px;padding:9px 15px;border:1px solid var(--line);border-radius:99px;background:#ffffff08;color:#c6d2f5;font-size:11px;letter-spacing:.1em}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:850px;margin:32px auto 18px}.timebox{position:relative;padding:24px 8px 18px;border:1px solid #8ba6ff35;border-radius:16px;background:linear-gradient(145deg,#192344bb,#10152bbb);box-shadow:inset 0 1px #ffffff10,0 15px 50px #0003;overflow:hidden}.timebox:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan)}.num{font:600 clamp(34px,6vw,65px)/1 Orbitron;color:#fff;letter-spacing:-.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 22px #6beaff55}.unit{font:500 10px Orbitron;letter-spacing:.23em;color:var(--cyan);margin-top:12px}.micro{text-align:center;color:#7f8caf;font:10px Orbitron;letter-spacing:.16em}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0 58px}.btn{border:1px solid var(--line);border-radius:10px;padding:12px 17px;background:#ffffff08;color:#dce5ff;font:600 11px 'Noto Sans JP';letter-spacing:.06em;cursor:pointer;transition:.2s}.btn:hover,.btn.active{border-color:#69eaff88;background:#5ce8ff16;box-shadow:0 0 22px #54dcff18}.btn.primary{background:linear-gradient(100deg,#3e9dbb,#7860cf);border:0;color:white}
+.section-title{display:flex;align-items:center;gap:13px;margin:0 0 18px;font-size:16px;letter-spacing:.08em}.section-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:20px;box-shadow:0 16px 40px #0002}.card small{font:600 9px Orbitron;letter-spacing:.2em;color:var(--cyan)}.card h3{font-size:15px;margin:9px 0 6px}.card p{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 15px}.card .value{font:500 23px Orbitron;color:#fff;font-variant-numeric:tabular-nums}.card button{margin-top:14px}
+.tools{margin-top:54px}.tool-panel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tool-panel .card{min-height:190px}.field{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input{min-width:0;max-width:100%;border:1px solid var(--line);border-radius:9px;background:#080d20;color:white;padding:11px;font:12px 'Noto Sans JP'}input[type=datetime-local]{flex:1}.tool-output{font:500 22px Orbitron;margin-top:14px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.comments{margin:56px 0 70px}.comment-intro{font-size:12px;color:var(--muted);line-height:1.8;margin:-6px 0 18px}.giscus{min-height:100px;border:1px dashed #7382b344;border-radius:14px;padding:18px;color:#8d9abd;font-size:12px;line-height:1.8;background:#10162b88}.giscus a{color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;text-align:center;color:#667394;font:9px Orbitron;letter-spacing:.2em}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202c4b;border:1px solid #6beaff66;padding:11px 17px;border-radius:10px;font-size:12px;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.hero{padding-top:48px}.countdown{gap:7px}.timebox{padding:19px 4px 14px;border-radius:11px}.unit{font-size:8px}.grid{grid-template-columns:1fr 1fr}.tool-panel{grid-template-columns:1fr}.brand{font-size:12px}.sub{font-size:11px}}
+@media(max-width:420px){.countdown{grid-template-columns:repeat(2,1fr);max-width:360px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">NEXT<span>/</span>CHAPTER</div><div class="live"><i class="dot"></i> SYSTEM ONLINE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">A NEW ERA IS APPROACHING</div>
+<h1>HELLO <span class="year">2027</span></h1>
+<div class="sub">新しい一年が、もうすぐ始まる。</div>
+<div class="target">✦ &nbsp; 2027.01.01 00:00:00 JST</div>
+<div class="countdown" aria-label="2027年までのカウントダウン">
+<div class="timebox"><div class="num" id="days">000</div><div class="unit">DAYS</div></div>
+<div class="timebox"><div class="num" id="hours">00</div><div class="unit">HOURS</div></div>
+<div class="timebox"><div class="num" id="minutes">00</div><div class="unit">MINUTES</div></div>
+<div class="timebox"><div class="num" id="seconds">00</div><div class="unit">SECONDS</div></div>
+</div>
+<div class="micro" id="status">COUNTING DOWN TO THE NEXT CHAPTER</div>
+<div class="actions">
+<button class="btn primary" onclick="scrollToId('timers')">EXPLORE TIMERS ↓</button>
+<button class="btn" onclick="toggleFullscreen()">⛶ FULL SCREEN</button>
+<button class="btn" onclick="shareSite()">↗ SHARE</button>
+</div>
+</section>
+
+<section id="timers">
+<h2 class="section-title">COUNTDOWN COLLECTION <span style="font:10px Orbitron;color:var(--cyan)">/ 01</span></h2>
+<div class="grid">
+<article class="card"><small>01 / NEW YEAR</small><h3>2027まであと何日？</h3><p>新年までの残り時間をリアルタイム表示。</p><div class="value" id="daysLeft">---</div><button class="btn" onclick="setTarget('2027-01-01T00:00:00+09:00','2027年まで')">このタイマーを表示</button></article>
+<article class="card"><small>02 / YEAR PROGRESS</small><h3>2027年の経過率</h3><p>新しい一年がどれくらい進んだかをチェック。</p><div class="value" id="yearProgress">0.00%</div><button class="btn" onclick="showToast('2027年の経過率を表示中')">経過率を確認</button></article>
+<article class="card"><small>03 / CHRISTMAS</small><h3>次のクリスマス</h3><p>次のクリスマスまでのカウントダウン。</p><div class="value" id="christmasDays">---</div><button class="btn" onclick="setNextChristmas()">このタイマーを表示</button></article>
+<article class="card"><small>04 / CUSTOM EVENT</small><h3>好きな日を設定</h3><p>誕生日、ライブ、旅行、記念日など自由に設定。</p><div class="field"><input id="eventName" placeholder="イベント名"><input id="eventDate" type="datetime-local"></div><button class="btn primary" onclick="setCustom()">カウントダウン開始</button></article>
+<article class="card"><small>05 / LIVE CLOCK</small><h3>現在時刻</h3><p>日本時間のリアルタイムクロック。</p><div class="value" id="clock">00:00:00</div><div style="font-size:10px;color:var(--muted);margin-top:8px" id="today"></div></article>
+<article class="card"><small>06 / STOPWATCH</small><h3>ストップウォッチ</h3><p>スタート・一時停止・リセットに対応。</p><div class="value" id="stopwatch">00:00.00</div><div class="field"><button class="btn primary" id="swStart" onclick="toggleStopwatch()">START</button><button class="btn" onclick="resetStopwatch()">RESET</button></div></article>
+</div>
+</section>
+
+<section class="tools">
+<h2 class="section-title">YOUR COUNTDOWN <span style="font:10px Orbitron;color:var(--cyan)">/ 02</span></h2>
+<div class="tool-panel">
+<div class="card"><small>ACTIVE TIMER</small><h3 id="activeName">2027年まで</h3><p>選択中のタイマー</p><div class="tool-output" id="activeOutput">-- : -- : -- : --</div></div>
+<div class="card"><small>QUICK SET</small><h3>時間を指定してカウント</h3><p>日付と時刻を選択して、自分だけのタイマーを作成。</p><div class="field"><input id="quickDate" type="datetime-local"></div><button class="btn primary" onclick="setQuick()">この日時にセット</button></div>
+</div>
+</section>
+
+<section class="comments">
+<h2 class="section-title">MESSAGE BOARD <span style="font:10px Orbitron;color:var(--cyan)">/ 03</span></h2>
+<p class="comment-intro">2027年への期待、新年の目標、今年の思い出。みんなでメッセージを残そう。<br>コメント機能はGitHub Discussionsと連携して保存できます。</p>
+<div class="giscus" id="commentArea">
+<strong style="color:#dce5ff">COMMENT SYSTEM SETUP</strong><br>
+コメント欄を有効にするには、READMEの手順に沿ってGiscusを設定してください。設定後、この案内は本物のコメント欄に置き換わります。
+</div>
+</section>
+</main>
+<footer>© 2026 NEXT / CHAPTER — COUNT EVERY SECOND.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const newYear = new Date('2027-01-01T00:00:00+09:00');
+let target = newYear, targetLabel = '2027年まで';
+let swRunning=false, swStartAt=0, swElapsed=0, swFrame=null;
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function parts(ms){ms=Math.max(0,ms);let s=Math.floor(ms/1000);return {d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};}
+function fmt(p){return `${String(p.d).padStart(3,'0')} : ${pad(p.h)} : ${pad(p.m)} : ${pad(p.s)}`;}
+function tick(){
+ const now=new Date(), diff=newYear-now, p=parts(diff);
+ $('days').textContent=String(p.d).padStart(3,'0');$('hours').textContent=pad(p.h);$('minutes').textContent=pad(p.m);$('seconds').textContent=pad(p.s);
+ $('daysLeft').textContent=`${p.d} DAYS`; 
+ const start=new Date('2027-01-01T00:00:00+09:00'), end=new Date('2028-01-01T00:00:00+09:00');
+ const prog=Math.min(100,Math.max(0,(now-start)/(end-start)*100));$('yearProgress').textContent=prog.toFixed(2)+'%';
+ let xmas=new Date(`${now.getMonth()===11&&now.getDate()>25?now.getFullYear()+1:now.getFullYear()}-12-25T00:00:00+09:00`);
+ $('christmasDays').textContent=`${parts(xmas-now).d} DAYS`;
+ $('clock').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+ $('today').textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(now);
+ const a=parts(target-now);$('activeOutput').textContent=fmt(a);
+ if(target-now<=0)$('status').textContent='THE NEXT CHAPTER HAS BEGUN';
+}
+function setTarget(date,label){target=new Date(date);targetLabel=label;$('activeName').textContent=label;tick();showToast(label+' に切り替えました');}
+function setNextChristmas(){let n=new Date(),y=n.getFullYear();let d=new Date(`${y}-12-25T00:00:00+09:00`);if(d<=n)d=new Date(`${y+1}-12-25T00:00:00+09:00`);setTarget(d.toISOString(), '次のクリスマス');}
+function setCustom(){let v=$('eventDate').value,n=$('eventName').value.trim()||'カスタムイベント';if(!v){showToast('日時を選択してください');return;}setTarget(new Date(v).toISOString(),n);}
+function setQuick(){let v=$('quickDate').value;if(!v){showToast('日時を選択してください');return;}setTarget(new Date(v).toISOString(),'クイックタイマー');}
+function scrollToId(id){$(id).scrollIntoView({behavior:'smooth'});}
+function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+async function shareSite(){try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);showToast('URLをコピーしました');}}catch(e){}}
+function swLoop(){if(!swRunning)return;let t=swElapsed+(performance.now()-swStartAt);let m=Math.floor(t/60000),s=Math.floor(t%60000/1000),cs=Math.floor(t%1000/10);$('stopwatch').textContent=`${pad(m)}:${pad(s)}.${pad(cs)}`;swFrame=requestAnimationFrame(swLoop);}
+function toggleStopwatch(){if(!swRunning){swRunning=true;swStartAt=performance.now();$('swStart').textContent='PAUSE';swLoop();}else{swElapsed+=performance.now()-swStartAt;swRunning=false;cancelAnimationFrame(swFrame);$('swStart').textContent='RESUME';}}
+function resetStopwatch(){swRunning=false;swElapsed=0;cancelAnimationFrame(swFrame);$('stopwatch').textContent='00:00.00';$('swStart').textContent='START';}
+setTarget(newYear,'2027年まで');tick();setInterval(tick,250);
+</script>
+<!-- GISCUS SETUP: replace the placeholder values below after creating your Giscus installation.
+<script src="https://giscus.app/client.js"
+ data-repo="YOUR_GITHUB_USERNAME/YOUR_REPOSITORY"
+ data-repo-id="YOUR_REPOSITORY_ID"
+ data-category="Announcements"
+ data-category-id="YOUR_CATEGORY_ID"
+ data-mapping="pathname"
+ data-strict="0"
+ data-reactions-enabled="1"
+ data-emit-metadata="0"
+ data-input-position="top"
+ data-theme="dark"
+ data-lang="ja"
+ crossorigin="anonymous"
+ async></script>
+-->
+</body>
+</html>
